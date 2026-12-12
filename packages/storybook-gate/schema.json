@@ -1,0 +1,158 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "storybook-a11y-gate configuration (a11y-gate.config.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "framework": {
+      "enum": ["react", "angular"],
+      "description": "Picks the defaults. Default: angular when angular.json exists, otherwise react."
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Component source files (globs relative to this file). Default: src/**/*.{tsx,jsx} (React), {src,projects}/**/*.component.ts (Angular)."
+    },
+    "ignore": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Files that match components but are not components (stories, tests, index files)."
+    },
+    "stories": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Story files. Default: src/**/*.stories.{tsx,jsx,ts,js,mdx} (React), {src,projects}/**/*.stories.{ts,mdx} (Angular)."
+    },
+    "storybookDir": {
+      "type": "string",
+      "description": "The built Storybook. Default: storybook-static."
+    },
+    "baseline": {
+      "type": "string",
+      "description": "The violation baseline, committed with the code. Default: a11y-baseline.json."
+    },
+    "alwaysRunOn": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Files whose change re-checks every story. Default: .storybook/**."
+    },
+    "designSystem": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "button": {
+          "type": "string"
+        },
+        "link": {
+          "type": "string"
+        },
+        "iconButton": {
+          "type": "string"
+        },
+        "image": {
+          "type": "string"
+        },
+        "textField": {
+          "type": "string"
+        },
+        "select": {
+          "type": "string"
+        },
+        "checkbox": {
+          "type": "string"
+        },
+        "heading": {
+          "type": "string"
+        },
+        "dialog": {
+          "type": "string"
+        }
+      },
+      "description": "Component names (React) or selectors (Angular) named in fix messages. Same keys as settings.a11yGate.components in eslint-plugin-a11y-gate."
+    },
+    "focusRing": {
+      "type": "string",
+      "description": "How the design system shows focus, named in focus messages."
+    },
+    "fixes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Fix text per check (axe rule id, focus-visible, keyboard-trap, story-error)."
+    },
+    "axe": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "axe-core tags to run. Default: wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa."
+        },
+        "rules": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "enabled": {
+                "type": "boolean"
+              }
+            },
+            "required": ["enabled"]
+          }
+        },
+        "exclude": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Selectors left out of every check."
+        }
+      }
+    },
+    "focus": {
+      "type": "boolean",
+      "description": "Tab through each story and report invisible focus and keyboard traps. Default: true."
+    },
+    "maxTabs": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Most Tab presses per story. Default: 50."
+    },
+    "skipTags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Story tags that skip the rendered checks. Default: skip-a11y."
+    },
+    "root": {
+      "type": "string",
+      "description": "The element stories render into. Default: #storybook-root."
+    },
+    "concurrency": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Stories checked at the same time. Default: 4."
+    },
+    "timeout": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Milliseconds to wait for a story to render. Default: 15000."
+    }
+  }
+}

@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+out-tsc/
+*.tsbuildinfo
+storybook-static/
+!packages/storybook-gate/tests/fixtures/storybook-static/
+
+# Test and coverage output
+coverage/
+test-results/
+playwright-report/
+blob-report/
+bench-results/
+
+# Nx
+.nx/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment
+.env*
+!.env.example
+
+# Editors and OS
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+.DS_Store
+Thumbs.db

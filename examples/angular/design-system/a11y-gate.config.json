@@ -1,0 +1,13 @@
+{
+  "$schema": "../../../packages/storybook-gate/schema.json",
+  "framework": "angular",
+  "components": ["src/lib/**/*.component.ts"],
+  "stories": ["src/**/*.stories.ts"],
+  "storybookDir": "storybook-static",
+  "baseline": "a11y-baseline.json",
+  "designSystem": {
+    "button": "ds-button",
+    "iconButton": "ds-icon-button",
+    "image": "ds-image"
+  }
+}

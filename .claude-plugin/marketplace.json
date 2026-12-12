@@ -1,0 +1,29 @@
+{
+  "name": "accessibility-linters",
+  "description": "Skills and agents that add the accessibility gate (ESLint static layer and Storybook + axe-core rendered layer) to a React or Angular component library, and fix what it reports.",
+  "owner": {
+    "name": "David",
+    "url": "https://github.com/davidpeled"
+  },
+  "metadata": {
+    "description": "Skills and agents that add the accessibility gate (ESLint static layer and Storybook + axe-core rendered layer) to a React or Angular component library, and fix what it reports."
+  },
+  "plugins": [
+    {
+      "name": "accessibility-react",
+      "source": "./plugins/accessibility-react",
+      "description": "Gate a React component library on accessibility: eslint-plugin-a11y-gate (jsx-a11y plus design-system rules), axe-core on the Storybook stories a PR changes, a story for every new component, and baselines so only new violations fail. Includes agents that fix violations and write missing stories.",
+      "version": "0.1.0",
+      "category": "linting",
+      "tags": ["a11y", "accessibility", "wcag", "eslint", "storybook", "axe", "react"]
+    },
+    {
+      "name": "accessibility-angular",
+      "source": "./plugins/accessibility-angular",
+      "description": "Gate an Angular component library on accessibility: eslint-plugin-a11y-gate (angular-eslint template rules plus design-system rules), axe-core on the Storybook stories a PR changes, a story for every new component, and baselines so only new violations fail. Includes agents that fix violations and write missing stories.",
+      "version": "0.1.0",
+      "category": "linting",
+      "tags": ["a11y", "accessibility", "wcag", "eslint", "storybook", "axe", "angular"]
+    }
+  ]
+}

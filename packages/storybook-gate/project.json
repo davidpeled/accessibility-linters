@@ -1,0 +1,83 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "storybook-gate",
+  "tags": ["lang:typescript", "scope:package"],
+  "namedInputs": {
+    "toolchain": [
+      "{workspaceRoot}/package-lock.json",
+      "{workspaceRoot}/tsconfig.base.json",
+      {
+        "runtime": "node --version"
+      },
+      "sharedGlobals"
+    ],
+    "published": [
+      "{projectRoot}/src/**/*",
+      "{projectRoot}/package.json",
+      "{projectRoot}/tsconfig.build.json",
+      "{projectRoot}/schema.json",
+      "{projectRoot}/README.md",
+      "{projectRoot}/LICENSE",
+      "{projectRoot}/NOTICE"
+    ],
+    "production": [
+      "{projectRoot}/src/**/*",
+      "{projectRoot}/package.json",
+      "{projectRoot}/tsconfig.build.json",
+      "{projectRoot}/schema.json",
+      "toolchain"
+    ],
+    "examples": ["{workspaceRoot}/examples/**/*"],
+    "shared": [
+      "{workspaceRoot}/packages/eslint-plugin/src/utils/wcag.ts",
+      "{workspaceRoot}/packages/eslint-plugin/src/utils/settings.ts"
+    ]
+  },
+  "targets": {
+    "build": {
+      "executor": "nx:run-script",
+      "options": {
+        "script": "build"
+      },
+      "inputs": ["production"],
+      "outputs": ["{projectRoot}/dist"]
+    },
+    "package": {
+      "command": "node scripts/check-package-size.mjs storybook-a11y-gate",
+      "dependsOn": ["build"],
+      "inputs": [
+        "production",
+        "{projectRoot}/README.md",
+        "{projectRoot}/LICENSE",
+        "{projectRoot}/NOTICE",
+        "{workspaceRoot}/scripts/check-package-size.mjs"
+      ]
+    },
+    "lint": {
+      "command": "eslint packages/storybook-gate --max-warnings 0",
+      "inputs": ["default", "toolchain", "{workspaceRoot}/eslint.config.js"],
+      "dependsOn": ["build"]
+    },
+    "typecheck": {
+      "command": "tsc -p packages/storybook-gate/tsconfig.json --noEmit",
+      "inputs": ["default", "toolchain", "shared"],
+      "dependsOn": ["build"]
+    },
+    "test": {
+      "command": "vitest run --coverage",
+      "options": {
+        "cwd": "{projectRoot}"
+      },
+      "inputs": [
+        "default",
+        "examples",
+        "shared",
+        "toolchain",
+        {
+          "env": "PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH"
+        }
+      ],
+      "outputs": ["{projectRoot}/coverage"]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+eslint-plugin-a11y-gate
+Copyright (c) 2026 David (https://github.com/davidpeled) and contributors
+
+This package is licensed under the MIT License (see LICENSE).
+
+It wraps, and loads at runtime when installed, the rules of:
+
+- eslint-plugin-jsx-a11y (MIT) - https://github.com/jsx-eslint/eslint-plugin-jsx-a11y
+- @angular-eslint/eslint-plugin-template (MIT) - https://github.com/angular-eslint/angular-eslint
+
+and depends on @typescript-eslint/utils (MIT) - https://typescript-eslint.io
+
+WCAG success criterion numbers and names are from Web Content Accessibility Guidelines (WCAG) 2.2,
+W3C Recommendation (https://www.w3.org/TR/WCAG22/).

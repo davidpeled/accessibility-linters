@@ -1,0 +1,74 @@
+<!doctype html>
+<!--
+  A stand-in for a built Storybook's iframe.html, for storybook-a11y-gate's tests: it renders a fixed piece of
+  HTML per story id into #storybook-root, the way Storybook's preview does, and sets Storybook's error class on
+  the body for a story that throws.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>storybook-a11y-gate fixture</title>
+    <style>
+      body {
+        font: 16px sans-serif;
+        color: #1a1a1a;
+        background: #fff;
+      }
+      .ring:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 3px #0b57d0;
+      }
+      .no-ring:focus {
+        outline: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="storybook-root"></div>
+    <div id="error-message"></div>
+    <script>
+      const STORIES = {
+        "button--primary":
+          '<button type="button" class="ring" style="color:#fff;background:#0b57d0;padding:8px 16px">Save</button>',
+        "button--low-contrast":
+          '<button type="button" class="ring" style="color:#aaa;background:#fff;padding:8px 16px">Save</button>',
+        "icon-button--unlabeled":
+          '<button type="button" class="ring" style="width:32px;height:32px"><svg aria-hidden="true" width="16" height="16"></svg></button>',
+        "icon-button--labeled":
+          '<button type="button" class="ring" aria-label="Close" style="width:32px;height:32px"><svg aria-hidden="true" width="16" height="16"></svg></button>',
+        "focus--no-ring":
+          '<button type="button" class="ring">First</button> <button type="button" class="no-ring" style="color:#1a1a1a;background:#fff">Second</button>',
+        "focus--trap":
+          '<input id="trap" aria-label="Code" class="ring" /> <button type="button" class="ring">After</button>',
+        "focus--modal":
+          '<div role="dialog" aria-modal="true" aria-label="Confirm"><button type="button" class="ring" id="m1">OK</button><button type="button" class="ring" id="m2">Cancel</button></div>',
+      };
+      const id = new URLSearchParams(location.search).get("id");
+      setTimeout(() => {
+        if (id === "broken--throws") {
+          document.body.classList.add("sb-show-errordisplay");
+          document.getElementById("error-message").textContent =
+            "TypeError: props.items is undefined";
+          return;
+        }
+        if (!(id in STORIES)) return; // never renders: the gate times out
+        document.getElementById("storybook-root").innerHTML = STORIES[id];
+        if (id === "focus--trap") {
+          const trap = document.getElementById("trap");
+          trap.addEventListener("keydown", (event) => {
+            if (event.key === "Tab") event.preventDefault();
+          });
+        }
+        if (id === "focus--modal") {
+          const [first, last] = [document.getElementById("m1"), document.getElementById("m2")];
+          last.addEventListener("keydown", (event) => {
+            if (event.key === "Tab" && !event.shiftKey) {
+              event.preventDefault();
+              first.focus();
+            }
+          });
+        }
+      }, 20);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,3 @@
+<!-- expect: a11y-gate/prefer-design-system-component -->
+<!-- A hand-rolled button that passes angular-eslint (role, tabindex, key handler) but duplicates <ds-button>. -->
+<span role="button" tabindex="0" (click)="go()" (keydown.enter)="go()">Go</span>

@@ -1,0 +1,25 @@
+{
+  "name": "@example/react-design-system",
+  "private": true,
+  "description": "Example React component library gated by eslint-plugin-a11y-gate and storybook-a11y-gate. Not installed or built in this repo: its sources are linted by packages/eslint-plugin/tests/examples.test.ts and its story layout is read by packages/storybook-gate/tests.",
+  "type": "module",
+  "scripts": {
+    "lint": "eslint .",
+    "build-storybook": "storybook build --test",
+    "a11y:stories": "storybook-a11y-gate stories --base origin/main",
+    "a11y:render": "storybook-a11y-gate render --base origin/main"
+  },
+  "dependencies": {
+    "react": "^19.2.0"
+  },
+  "devDependencies": {
+    "@storybook/react-vite": "^10.0.0",
+    "eslint": "^10.0.0",
+    "eslint-plugin-a11y-gate": "^0.1.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "playwright": "^1.66.0",
+    "storybook": "^10.0.0",
+    "storybook-a11y-gate": "^0.1.0",
+    "typescript-eslint": "^8.75.0"
+  }
+}

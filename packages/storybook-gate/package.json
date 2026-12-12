@@ -1,0 +1,80 @@
+{
+  "name": "storybook-a11y-gate",
+  "version": "0.1.0",
+  "description": "Rendered accessibility gate for React and Angular component libraries: runs axe-core and keyboard focus checks with Playwright on the Storybook stories of the components a PR changed, fails only on violations missing from the baseline, and requires a story for every new component",
+  "author": {
+    "name": "David",
+    "url": "https://github.com/davidpeled"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/davidpeled/accessibility-linters.git",
+    "directory": "packages/storybook-gate"
+  },
+  "homepage": "https://github.com/davidpeled/accessibility-linters#readme",
+  "bugs": {
+    "url": "https://github.com/davidpeled/accessibility-linters/issues"
+  },
+  "keywords": [
+    "a11y",
+    "accessibility",
+    "axe",
+    "axe-core",
+    "playwright",
+    "storybook",
+    "wcag",
+    "ci",
+    "react",
+    "angular"
+  ],
+  "type": "module",
+  "bin": {
+    "storybook-a11y-gate": "./dist/bin.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json",
+    "./schema.json": "./schema.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "schema.json",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "axe-core": "^4.14.1"
+  },
+  "peerDependencies": {
+    "playwright": ">=1.40.0"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^5.1.2",
+    "playwright": "^1.66.0",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

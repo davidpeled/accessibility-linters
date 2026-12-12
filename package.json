@@ -1,0 +1,70 @@
+{
+  "name": "accessibility-linters",
+  "private": true,
+  "description": "Accessibility gating for UI component libraries: static lint rules for your design system, plus axe-core checks on rendered stories. Only new violations fail, and each message gives the WCAG criterion and the fix.",
+  "author": {
+    "name": "David",
+    "url": "https://github.com/davidpeled"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/davidpeled/accessibility-linters.git"
+  },
+  "homepage": "https://github.com/davidpeled/accessibility-linters#readme",
+  "bugs": {
+    "url": "https://github.com/davidpeled/accessibility-linters/issues"
+  },
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "build": "nx run-many -t build -p eslint-plugin storybook-gate",
+    "test": "nx run-many -t test -p eslint-plugin storybook-gate",
+    "typecheck": "nx run-many -t typecheck -p eslint-plugin storybook-gate",
+    "lint": "nx run-many -t lint -p workspace eslint-plugin storybook-gate",
+    "lint:fix": "eslint . --fix --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "nx run workspace:format-check",
+    "new-rule": "npm run new-rule -w eslint-plugin-a11y-gate --",
+    "bench": "nx run eslint-plugin:bench",
+    "check": "nx run-many -t format-check changelogs marketplace lint typecheck build test package -p workspace eslint-plugin storybook-gate",
+    "affected": "nx affected -t format-check lint typecheck build test package changelogs marketplace",
+    "graph": "nx graph",
+    "audit": "npm audit --omit=dev --audit-level=moderate && npm audit --audit-level=high",
+    "check:licenses": "node scripts/check-licenses.mjs",
+    "check:size": "node scripts/check-package-size.mjs",
+    "check:changelogs": "node scripts/check-changelogs.mjs",
+    "check:marketplace": "node scripts/check-marketplace.mjs",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "npm run build && changeset publish"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.2.0",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.20.7",
+    "eslint": "^10.0.0",
+    "eslint-plugin-eslint-plugin": "^7.6.2",
+    "nx": "24.1.1",
+    "prettier": "^3.10.2",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  },
+  "nx": {
+    "includedScripts": []
+  },
+  "overrides": {
+    "nx": {
+      "minimatch": "^11.0.10"
+    },
+    "eslint-plugin-jsx-a11y": {
+      "eslint": "$eslint"
+    }
+  }
+}

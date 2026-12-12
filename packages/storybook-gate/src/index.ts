@@ -1,0 +1,16 @@
+export { compare, readBaseline, updateBaseline, writeBaseline } from "./baseline.js";
+export type { Baseline, BaselineEntry, Comparison, Finding } from "./baseline.js";
+export { main } from "./cli.js";
+export { componentKey, importedKeys, isComponentFile } from "./components.js";
+export { loadConfig, resolveConfig } from "./config.js";
+export type { DesignSystemComponents, Framework, GateConfig, ResolvedConfig } from "./config.js";
+export { defaultFixes } from "./fixes.js";
+export { changesSince } from "./git.js";
+export { checkStories as renderStories, checkStory, guidance } from "./render.js";
+export type { RenderOptions, Violation } from "./render.js";
+export { serveStatic } from "./server.js";
+export { checkStories as checkStoryGate } from "./story-gate.js";
+export type { MissingStory, StoryGateResult } from "./story-gate.js";
+export { parseIndex, storiesInScope } from "./stories.js";
+export type { Scope, Story } from "./stories.js";
+export { WCAG, criteriaFromAxeTags, describeCriterion } from "./wcag.js";

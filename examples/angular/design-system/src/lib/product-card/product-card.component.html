@@ -1,0 +1,12 @@
+<article class="ds-card">
+  <img [src]="photo()" [alt]="name()" />
+  <h3>{{ name() }}</h3>
+  <p>{{ price() }}</p>
+  <ds-button (pressed)="added.emit()">Add to cart</ds-button>
+  <ds-icon-button
+    icon="heart"
+    [label]="'Save ' + name()"
+    (pressed)="favorited.emit()"
+  ></ds-icon-button>
+  <a [routerLink]="['/products', name()]">Details</a>
+</article>

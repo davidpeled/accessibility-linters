@@ -1,0 +1,17 @@
+{
+  "$schema": "../../../packages/storybook-gate/schema.json",
+  "framework": "react",
+  "components": ["src/components/**/*.tsx"],
+  "stories": ["src/**/*.stories.tsx"],
+  "storybookDir": "storybook-static",
+  "baseline": "a11y-baseline.json",
+  "designSystem": {
+    "button": "Button",
+    "iconButton": "IconButton",
+    "image": "Image",
+    "textField": "TextField"
+  },
+  "fixes": {
+    "color-contrast": "use a text/background pair from src/tokens.ts (text.primary on surface.default)"
+  }
+}

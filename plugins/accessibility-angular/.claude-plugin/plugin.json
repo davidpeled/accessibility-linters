@@ -1,0 +1,13 @@
+{
+  "name": "accessibility-angular",
+  "version": "0.1.0",
+  "description": "Gate an Angular component library on accessibility: eslint-plugin-a11y-gate (angular-eslint template rules plus design-system rules), axe-core on the Storybook stories a PR changes, a story for every new component, and baselines so only new violations fail. Includes agents that fix violations and write missing stories.",
+  "author": {
+    "name": "David",
+    "url": "https://github.com/davidpeled"
+  },
+  "homepage": "https://github.com/davidpeled/accessibility-linters#ai-assistant-plugins",
+  "repository": "https://github.com/davidpeled/accessibility-linters",
+  "license": "MIT",
+  "keywords": ["a11y", "accessibility", "wcag", "linter", "eslint", "storybook", "axe", "angular"]
+}

@@ -1,0 +1,13 @@
+storybook-a11y-gate
+Copyright (c) 2026 David (https://github.com/davidpeled) and contributors
+
+This package is licensed under the MIT License (see LICENSE).
+
+It depends on, without modifying:
+
+- axe-core (MPL-2.0) - https://github.com/dequelabs/axe-core
+- @axe-core/playwright (MPL-2.0) - https://github.com/dequelabs/axe-core-npm
+- Playwright (Apache-2.0, peer dependency) - https://playwright.dev
+
+WCAG success criterion numbers and names are from Web Content Accessibility Guidelines (WCAG) 2.2,
+W3C Recommendation (https://www.w3.org/TR/WCAG22/).
