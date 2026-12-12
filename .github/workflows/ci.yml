@@ -21,8 +21,17 @@ on:
 permissions:
   contents: read
 
+# A new push to a PR cancels its older run. Adding or removing any label other than `no-changelog` (Dependabot
+# labels its PRs right after opening them) starts a run of its own that neither cancels nor is cancelled by the
+# PR's runs: a cancelled run fails "PR checks", and branch protection reads the latest one.
 concurrency:
-  group: ci-${{ github.event.pull_request.number || github.ref }}
+  group: >-
+    ${{
+      (github.event.action == 'labeled' || github.event.action == 'unlabeled') &&
+      github.event.label.name != 'no-changelog' &&
+      format('ci-label-{0}', github.run_id) ||
+      format('ci-{0}', github.event.pull_request.number || github.ref)
+    }}
   cancel-in-progress: true
 
 jobs:
