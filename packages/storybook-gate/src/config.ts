@@ -56,7 +56,7 @@ export interface GateConfig {
   root?: string;
   /** Stories checked at the same time. */
   concurrency?: number;
-  /** Milliseconds to wait for a story to render. */
+  /** Milliseconds to wait for a story to render and its `play` function to finish. */
   timeout?: number;
 }
 

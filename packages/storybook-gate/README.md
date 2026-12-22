@@ -77,6 +77,12 @@ story file or as a file the story imports: `Button.tsx`, `Button.module.css` and
 A component "has a story" when a story file shares its name (`Badge.stories.tsx` for `Badge.tsx`) or imports
 it with a relative path.
 
+### Stories with a `play` function
+
+The checks start when the story's `play` function has finished, on the state it leaves (an open menu, a filled
+form). A `play` function that throws, or takes longer than `timeout` (15 seconds by default), is reported as a
+`story-error`.
+
 ## Configuration
 
 `a11y-gate.config.json`, next to `package.json`. Every field is optional; the
