@@ -152,7 +152,7 @@
     "timeout": {
       "type": "integer",
       "minimum": 1,
-      "description": "Milliseconds to wait for a story to render. Default: 15000."
+      "description": "Milliseconds to wait for a story to render and its play function to finish. Default: 15000."
     }
   }
 }
