@@ -23,7 +23,7 @@ git diff (merge base..working tree) ──► changed files ──► stories in
 - `src/story-gate.ts`: the gate rule. A new component passes when a story file shares its key or imports it.
 - `src/stories.ts`: reads Storybook's `index.json` and selects the stories a change reaches.
 - `src/render.ts`: serves the static build (`src/server.ts`), opens each story's `iframe.html?id=...`, waits for
-  `#storybook-root` to render (or for Storybook's error screen), runs axe-core through `@axe-core/playwright`, and
+  `#storybook-root` to render and the story's `play` function to finish (or for Storybook's error screen), runs axe-core through `@axe-core/playwright`, and
   runs the keyboard checks from `src/focus.ts`.
 - `src/baseline.ts`: compares findings with the baseline and rewrites it.
 - `src/report.ts`: console report, GitHub annotations and job summary.
@@ -48,6 +48,11 @@ git diff (merge base..working tree) ──► changed files ──► stories in
   component. The gate marks every tabbable element, records its look unfocused (element, `::before`, `::after` and
   parent), presses Tab, and compares; transitions are switched off so a fading ring is not missed. Focus that does
   not move, or cycles inside the story without a modal dialog, is a keyboard trap.
+- **Check a story once it is finished.** Storybook runs `play` right after the first render, and it can move focus,
+  so checking earlier gives a random result. The gate reads the render phase from Storybook's preview object
+  (`__STORYBOOK_PREVIEW__.currentRender.phase`) and waits for the last one: `completed` up to Storybook 8.0,
+  `finished` later. A `play` function that throws or outlasts `timeout` is a `story-error`. Before the first Tab the
+  gate moves focus to the story's root, so every element is reached wherever `play` left focus.
 - **Fix messages from the design system.** Each axe rule and keyboard check has a default fix that names the
   component or prop (`src/fixes.ts`), built from `designSystem` in the config, which uses the same keys as the
   ESLint plugin's settings. `fixes` overrides any of them. The WCAG criteria come from axe's tags.
@@ -55,8 +60,8 @@ git diff (merge base..working tree) ──► changed files ──► stories in
 
 ## Limits
 
-- Stories that need interaction to reach a state (open menus) are checked in their initial render; write a story
-  per state, or use Storybook's `play` functions with the Storybook test runner for those.
+- A story is checked in one state: the one its `play` function leaves, or the initial render without one. Write a
+  story per state (menu closed, menu open).
 - The keyboard check covers Tab order inside the story, not focus order across a page.
 - axe-core finds about a third to a half of WCAG issues automatically; manual testing with a screen reader is
   still needed for the rest.

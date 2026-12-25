@@ -78,6 +78,10 @@ describe("rendered checks in Chromium", () => {
     "focus--modal",
     "broken--throws",
     "broken--empty",
+    "play--leaves-focus",
+    "play--opens-menu",
+    "play--throws",
+    "play--never-ends",
   ];
   const found = (id: string) => violations.filter((v) => v.storyId === id).map((v) => v.rule);
 
@@ -130,6 +134,38 @@ describe("rendered checks in Chromium", () => {
     expect(violations.find((v) => v.storyId === "broken--empty")?.message).toMatch(
       /did not render/,
     );
+  });
+
+  it("waits for the play function before it presses Tab", async () => {
+    const patient = resolveConfig({ timeout: 15_000 }, "/x");
+    const result = await checkStories(patient, [byId("play--moves-focus")], {
+      url: server.url,
+      ...(executablePath ? { executablePath } : {}),
+    });
+    expect(result).toEqual([]);
+  });
+
+  it("tabs from the first element, wherever the play function left focus", () => {
+    expect(violations.filter((v) => v.storyId === "play--leaves-focus")).toMatchObject([
+      { rule: "focus-visible", target: "#storybook-root > button:nth-of-type(1)" },
+    ]);
+  });
+
+  it("checks the state the play function leaves", () => {
+    expect(found("play--opens-menu")).toEqual(["button-name"]);
+  });
+
+  it("reports play functions that throw or never finish", () => {
+    const error = (id: string) => violations.filter((v) => v.storyId === id);
+    expect(error("play--throws")).toMatchObject([
+      { rule: "story-error", message: "Error: Unable to find role=tab" },
+    ]);
+    expect(error("play--never-ends")).toMatchObject([
+      {
+        rule: "story-error",
+        message: "The story's play function did not finish within 1000 ms.",
+      },
+    ]);
   });
 
   it("returns nothing for no stories", async () => {

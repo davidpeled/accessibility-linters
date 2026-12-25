@@ -103,7 +103,7 @@ describe("cli", () => {
     expect(
       await main(["render", "--base", "main", "--json", "out.json", ...browser], first.io),
     ).toBe(1);
-    expect(first.out[0]).toBe("Checking 2 of 10 stories (1 changed file(s)).");
+    expect(first.out[0]).toBe("Checking 2 of 15 stories (1 changed file(s)).");
     const errors = first.err.join("\n");
     expect(errors).toContain("✗ IconButton / Unlabeled (icon-button--unlabeled)");
     expect(errors).toContain(
@@ -167,7 +167,7 @@ describe("cli", () => {
       expect(await main(["render", "--all", "--url", `${server.url}/`, ...browser], run.io)).toBe(
         1,
       );
-      expect(run.out[0]).toBe("Checking 9 of 10 stories (every story).");
+      expect(run.out[0]).toBe("Checking 14 of 15 stories (every story).");
       expect(run.err.join("\n")).toContain("color-contrast");
       expect(run.err.join("\n")).not.toContain("focus-visible");
     } finally {
