@@ -193,7 +193,7 @@ PR that finishes it.
 
 ### Checks
 
-- [ ] Run Storybook `play` functions before checking, so interaction states (open menus) are covered.
+- [x] Run Storybook `play` functions before checking, so interaction states (open menus) are covered.
 - [ ] `prefer-design-system-component`: suggest fixes (autofix `<div onClick>` to `<Button onClick>` when safe).
 - [ ] Rendered check of dark and high-contrast themes (Storybook globals per run).
 - [ ] Reflow (1.4.10) and text spacing (1.4.12) checks at 320 CSS pixels and with WCAG text spacing applied.

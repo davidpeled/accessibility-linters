@@ -58,8 +58,14 @@ export const NO_MOTION_CSS =
 export function markFocusable(setup: FocusSetup): number {
   const root = document.querySelector(setup.rootSelector);
   if (!root) return 0;
-  const active = document.activeElement as HTMLElement | null;
-  active?.blur();
+  // A `play` function can leave focus anywhere, and Tab continues from the last focused element even after a blur.
+  // Focusing the root first makes Tab start at the story's first element.
+  const tabindex = root.getAttribute("tabindex");
+  root.setAttribute("tabindex", "-1");
+  (root as HTMLElement).focus({ preventScroll: true });
+  (document.activeElement as HTMLElement | null)?.blur();
+  if (tabindex === null) root.removeAttribute("tabindex");
+  else root.setAttribute("tabindex", tabindex);
   const snapshot = (element: Element): string =>
     [element, "::before", "::after", "parent"]
       .map((part) => {

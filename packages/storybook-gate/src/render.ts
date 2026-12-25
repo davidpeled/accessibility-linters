@@ -123,7 +123,34 @@ function ownViolation(
   };
 }
 
-/** Opens the story and waits until it rendered, failed, or timed out. Returns an error message, or null. */
+/** Storybook's preview object, which knows how far the current story is. */
+interface PreviewWindow {
+  __STORYBOOK_PREVIEW__?: { currentRender?: { phase?: string } };
+}
+
+/** In the page: whether the story finished rendering and playing, or failed. */
+function isSettled(root: string): boolean {
+  const body = document.body;
+  if (
+    body.classList.contains("sb-show-errordisplay") ||
+    body.classList.contains("sb-show-nopreview")
+  ) {
+    return true;
+  }
+  const preview = (window as unknown as PreviewWindow).__STORYBOOK_PREVIEW__;
+  const rendered = (document.querySelector(root)?.childElementCount ?? 0) > 0;
+  // Without Storybook's preview object there is no phase to read: content is all there is to go by.
+  if (!preview) return rendered;
+  const phase = preview.currentRender?.phase;
+  // The last phase is `completed` up to Storybook 8.0 and `finished` in later versions, which only pass through
+  // `completed` on their way to `afterEach`.
+  return rendered && (phase === "completed" || phase === "finished");
+}
+
+/**
+ * Opens the story and waits until it rendered and its `play` function finished, it failed, or it timed out.
+ * Returns an error message, or null.
+ */
 async function openStory(
   page: Page,
   url: string,
@@ -132,22 +159,16 @@ async function openStory(
 ): Promise<string | null> {
   await page.goto(`${url}/iframe.html?id=${encodeURIComponent(story.id)}&viewMode=story`);
   try {
-    await page.waitForFunction(
-      (root) => {
-        const body = document.body;
-        if (
-          body.classList.contains("sb-show-errordisplay") ||
-          body.classList.contains("sb-show-nopreview")
-        ) {
-          return true;
-        }
-        return (document.querySelector(root)?.childElementCount ?? 0) > 0;
-      },
-      config.root,
-      { timeout: config.timeout },
-    );
+    await page.waitForFunction(isSettled, config.root, { timeout: config.timeout });
   } catch {
-    return `The story did not render into ${config.root} within ${config.timeout} ms.`;
+    const playing = await page.evaluate(
+      () =>
+        (window as unknown as PreviewWindow).__STORYBOOK_PREVIEW__?.currentRender?.phase ===
+        "playing",
+    );
+    return playing
+      ? `The story's play function did not finish within ${config.timeout} ms.`
+      : `The story did not render into ${config.root} within ${config.timeout} ms.`;
   }
   const error = await page.evaluate(() =>
     document.body.classList.contains("sb-show-errordisplay")
