@@ -2,7 +2,8 @@
 <!--
   A stand-in for a built Storybook's iframe.html, for storybook-a11y-gate's tests: it renders a fixed piece of
   HTML per story id into #storybook-root, the way Storybook's preview does, and sets Storybook's error class on
-  the body for a story that throws.
+  the body for a story that throws. For a story with a play function it also exposes the render phase, as
+  Storybook's preview object does; the other stories have no preview object.
 -->
 <html lang="en">
   <head>
@@ -42,7 +43,55 @@
           '<input id="trap" aria-label="Code" class="ring" /> <button type="button" class="ring">After</button>',
         "focus--modal":
           '<div role="dialog" aria-modal="true" aria-label="Confirm"><button type="button" class="ring" id="m1">OK</button><button type="button" class="ring" id="m2">Cancel</button></div>',
+        "play--moves-focus":
+          '<button type="button" class="ring">First</button> <button type="button" class="ring">Second</button>',
+        "play--leaves-focus":
+          '<button type="button" class="no-ring" style="color:#1a1a1a;background:#fff">First</button> <button type="button" class="ring">Second</button> <button type="button" class="ring">Third</button>',
+        "play--opens-menu": '<button type="button" class="ring">Menu</button>',
+        "play--throws": '<button type="button" class="ring">Save</button>',
+        "play--never-ends": '<button type="button" class="ring">Save</button>',
       };
+      const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+      const buttons = () => document.querySelectorAll("#storybook-root button");
+      const PLAY = {
+        // Keeps focus for longer than axe-core runs: Tab pressed meanwhile looks like a keyboard trap.
+        "play--moves-focus": async () => {
+          const hold = (event) => {
+            event.preventDefault();
+            buttons()[0].focus();
+          };
+          document.addEventListener("keydown", hold);
+          await sleep(3000);
+          document.removeEventListener("keydown", hold);
+        },
+        "play--leaves-focus": async () => buttons()[1].focus(),
+        "play--opens-menu": async () => {
+          await sleep(200);
+          document
+            .getElementById("storybook-root")
+            .insertAdjacentHTML(
+              "beforeend",
+              '<button type="button" class="ring" style="width:32px;height:32px"></button>',
+            );
+        },
+        "play--throws": async () => {
+          await sleep(200);
+          throw new Error("Unable to find role=tab");
+        },
+        "play--never-ends": () => new Promise(() => {}),
+      };
+      async function play(id) {
+        const render = { phase: "playing" };
+        window.__STORYBOOK_PREVIEW__ = { currentRender: render };
+        try {
+          await PLAY[id]();
+          render.phase = "finished";
+        } catch (error) {
+          render.phase = "errored";
+          document.getElementById("error-message").textContent = String(error);
+          document.body.classList.add("sb-show-errordisplay");
+        }
+      }
       const id = new URLSearchParams(location.search).get("id");
       setTimeout(() => {
         if (id === "broken--throws") {
@@ -53,6 +102,7 @@
         }
         if (!(id in STORIES)) return; // never renders: the gate times out
         document.getElementById("storybook-root").innerHTML = STORIES[id];
+        if (id in PLAY) play(id);
         if (id === "focus--trap") {
           const trap = document.getElementById("trap");
           trap.addEventListener("keydown", (event) => {

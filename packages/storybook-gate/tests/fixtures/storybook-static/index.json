@@ -88,6 +88,46 @@
       "importPath": "./src/components/Wip.stories.tsx",
       "type": "story",
       "tags": ["story", "skip-a11y"]
+    },
+    "play--moves-focus": {
+      "id": "play--moves-focus",
+      "title": "Play",
+      "name": "Moves focus",
+      "importPath": "./src/components/Play.stories.tsx",
+      "type": "story",
+      "tags": ["story", "play-fn"]
+    },
+    "play--leaves-focus": {
+      "id": "play--leaves-focus",
+      "title": "Play",
+      "name": "Leaves focus",
+      "importPath": "./src/components/Play.stories.tsx",
+      "type": "story",
+      "tags": ["story", "play-fn"]
+    },
+    "play--opens-menu": {
+      "id": "play--opens-menu",
+      "title": "Play",
+      "name": "Opens menu",
+      "importPath": "./src/components/Play.stories.tsx",
+      "type": "story",
+      "tags": ["story", "play-fn"]
+    },
+    "play--throws": {
+      "id": "play--throws",
+      "title": "Play",
+      "name": "Throws",
+      "importPath": "./src/components/Play.stories.tsx",
+      "type": "story",
+      "tags": ["story", "play-fn"]
+    },
+    "play--never-ends": {
+      "id": "play--never-ends",
+      "title": "Play",
+      "name": "Never ends",
+      "importPath": "./src/components/Play.stories.tsx",
+      "type": "story",
+      "tags": ["story", "play-fn"]
     }
   }
 }
