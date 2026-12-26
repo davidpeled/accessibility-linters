@@ -1,5 +1,12 @@
 # eslint-plugin-a11y-gate
 
+## 0.1.1
+
+### Patch Changes
+
+- 89c6e9c: Raise the `@typescript-eslint/utils` dependency to `^8.76.0`.
+- e283741: Raise the `@typescript-eslint/utils` dependency to `^8.77.0`.
+
 ## 0.1.0
 
 ### Minor Changes

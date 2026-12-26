@@ -1,6 +1,6 @@
 {
   "name": "storybook-a11y-gate",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Rendered accessibility gate for React and Angular component libraries: runs axe-core and keyboard focus checks with Playwright on the Storybook stories of the components a PR changed, fails only on violations missing from the baseline, and requires a story for every new component",
   "author": {
     "name": "David",
