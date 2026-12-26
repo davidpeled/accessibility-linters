@@ -59,7 +59,7 @@
     "bench": "npm run build && node bench/run.ts"
   },
   "dependencies": {
-    "@typescript-eslint/utils": "^8.76.0"
+    "@typescript-eslint/utils": "^8.77.0"
   },
   "peerDependencies": {
     "@angular-eslint/eslint-plugin-template": ">=19.0.0",
@@ -77,8 +77,8 @@
   "devDependencies": {
     "@angular-eslint/eslint-plugin-template": "^22.9.0",
     "@angular-eslint/template-parser": "^22.8.0",
-    "@typescript-eslint/parser": "^8.76.0",
-    "@typescript-eslint/rule-tester": "^8.76.0",
+    "@typescript-eslint/parser": "^8.77.0",
+    "@typescript-eslint/rule-tester": "^8.77.0",
     "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^10.0.0",
     "eslint-plugin-jsx-a11y": "^6.10.2",
