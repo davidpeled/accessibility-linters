@@ -1,6 +1,6 @@
 {
   "name": "eslint-plugin-a11y-gate",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "ESLint rules that gate React and Angular apps on accessibility: wraps eslint-plugin-jsx-a11y and angular-eslint's template rules, adds design-system rules, and puts the WCAG criterion and the approved component or prop in every message",
   "author": {
     "name": "David",
